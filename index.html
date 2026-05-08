@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手作りパン工房 | Bakery Warmth</title>
+    <style>
+        /* CSS統合スタイル設定 */
+        :root {
+            --main-color: #e67e22; /* パンの焼き色のようなオレンジ */
+            --accent-color: #d35400; /* 濃いオレンジ */
+            --bg-color: #fffaf0; /* 柔らかなクリーム色 */
+            --text-color: #4e342e; /* チョコのような濃い茶色 */
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ヘッダー */
+        header {
+            background-color: var(--white);
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--main-color);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            color: var(--main-color);
+            letter-spacing: 0.1em;
+        }
+
+        header p {
+            margin: 0.5rem 0 0;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* ナビゲーション */
+        nav {
+            background: var(--main-color);
+            padding: 0.8rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.7;
+        }
+
+        /* メインレイアウト */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin-bottom: 4rem;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            color: var(--main-color);
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--main-color);
+            margin: 10px auto 0;
+        }
+
+        /* パン紹介グリッド */
+        .bread-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .bread-card {
+            background: var(--bg-color);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .bread-card:hover {
+            transform: scale(1.03);
+        }
+
+        .bread-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .bread-card h3 {
+            margin: 1rem 0 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .bread-card p {
+            padding: 0 1rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* こだわりセクション */
+        .policy-content {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .policy-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* 店舗情報 */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .info-table th, .info-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .info-table th {
+            width: 30%;
+            color: var(--main-color);
+        }
+
+        /* フッター */
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            nav a { display: block; margin: 10px 0; font-size: 1rem; }
+            section { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>手作りパン工房 Warmth</h1>
+        <p>〜 毎朝、焼きたての香りと幸せをお届けします 〜</p>
+    </header>
+
+    <nav>
+        <a href="#policy">こだわり</a>
+        <a href="#menu">商品紹介</a>
+        <a href="#shop">店舗情報</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- こだわり -->
+        <section id="policy">
+            <h2>Our Policy</h2>
+            <div class="policy-content">
+                <div class="policy-text">
+                    <h3>天然酵母と国産小麦</h3>
+                    <p>
+                        当店のパンは、すべて厳選された国産小麦と自家製天然酵母を使用しています。
+                        ゆっくりと時間をかけて発酵させることで、小麦本来の甘みと、もっちりとした食感を引き出しています。
+                    </p>
+                    <p>
+                        保存料や添加物は一切使用していません。お子様からお年寄りまで、安心してお召し上がりいただけます。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品紹介 -->
+        <section id="menu">
+            <h2>Recommended Bread</h2>
+            <div class="bread-grid">
+                <!-- 商品1 -->
+                <div class="bread-card">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80" alt="焼きたての食パン">
+                    <h3>香ばし食パン</h3>
+                    <p>外はカリッと、中は耳まで柔らかい、当店の看板メニューです。</p>
+                </div>
+                <!-- 商品2 -->
+                <div class="bread-card">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=500&q=80" alt="クロワッサン">
+                    <h3>至福のクロワッサン</h3>
+                    <p>発酵バターを贅沢に練り込み、何層にも重ねて焼き上げました。</p>
+                </div>
+                <!-- 商品3 -->
+                <div class="bread-card">
+                    <img src="https://images.unsplash.com/photo-1586444248902-2f64eddf13cf?auto=format&fit=crop&w=500&q=80" alt="カンパーニュ">
+                    <h3>くるみのカンパーニュ</h3>
+                    <p>香ばしいくるみがたっぷり。ワインやチーズとも相性抜群です。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 店舗情報 -->
+        <section id="shop">
+            <h2>Shop Info</h2>
+            <table class="info-table">
+                <tr>
+                    <th>店名</th>
+                    <td>手作りパン工房 Warmth（ウォームス）</td>
+                </tr>
+                <tr>
+                    <th>住所</th>
+                    <td>〒000-0000 〇〇県△△市パンの町 1-2-3</td>
+                </tr>
+                <tr>
+                    <th>電話番号</th>
+                    <td>03-1234-5678</td>
+                </tr>
+                <tr>
+                    <th>営業時間</th>
+                    <td>8:00 〜 18:00（売り切れ次第終了）</td>
+                </tr>
+                <tr>
+                    <th>定休日</th>
+                    <td>毎週火曜日・水曜日</td>
+                </tr>
+            </table>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Bakery Warmth. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
